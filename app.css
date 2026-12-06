@@ -1833,3 +1833,77 @@ footer {
     font-size: 32px;
   }
 }
+
+/* Plain-language mineral guides and credited specimen galleries. */
+.learning-intro {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: start;
+  gap: 32px;
+  margin: 24px 0 42px;
+  padding: 24px 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+.learning-mark { float: left; margin-right: 12px; color: var(--green); font-size: 28px; line-height: 1.2; }
+.learning-intro h2 { font-size: 18px; line-height: 1.5; margin: 0 0 8px; font-weight: 600; }
+.learning-intro p { margin: 0; color: #59685e; font-size: 15px; }
+.beginner-guide { border-left: 1px solid var(--line); padding-left: 28px; }
+.beginner-guide summary, .property-guide summary, .lecture-notes summary { cursor: pointer; font-size: 15px; font-weight: 600; color: var(--green); padding: 8px 0; }
+.beginner-guide summary:focus-visible, .property-guide summary:focus-visible, .lecture-notes summary:focus-visible { outline: 3px solid #91b89c; outline-offset: 4px; }
+.beginner-guide p { margin-top: 12px; }
+.specimen-figure { margin: 0; }
+.specimen-figure .detail-image { background: #fff; border-radius: 10px; mix-blend-mode: normal; }
+.specimen-figure figcaption { display: flex; gap: 12px; justify-content: space-between; align-items: baseline; font-size: 13px; margin-top: 12px; color: #465b4b; }
+#photo-position { white-space: nowrap; font-variant-numeric: tabular-nums; color: #657466; }
+.photo-controls { display: flex; justify-content: space-between; gap: 12px; margin: 12px 0; }
+.photo-controls button { font-size: 13px; color: var(--green); padding: 8px 0; }
+.photo-controls button:disabled { opacity: .45; }
+.photo-credit { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; line-height: 1.6; color: #59685e; overflow-wrap: anywhere; }
+.photo-credit a { text-decoration: underline; text-underline-offset: 3px; }
+.photo-note { font-size: 12px; line-height: 1.75; color: #59685e; margin: 15px 0 0; }
+.detail-gallery img { border-radius: 2px; }
+.detail-visual .detail-properties { margin-top: 24px; }
+.detail-properties dt { font-size: 12px; color: #59685e; }
+.detail-properties dd { font-size: 15px; color: #304a37; }
+.property-guide { border-top: 1px solid #d9e1d3; margin-top: 24px; padding-top: 12px; }
+.property-guide dl { margin: 10px 0 0; }
+.property-guide dt { font-size: 14px; font-weight: 600; color: #304a37; }
+.property-guide dd { font-size: 14px; line-height: 1.8; margin: 4px 0 16px; color: #4f6353; }
+.simple-explanation { background: #edf3eb; border-radius: 12px; padding: 20px; margin: 8px 0 28px; }
+.guide-eyebrow { display: block; color: var(--green); font-size: 12px; font-weight: 650; letter-spacing: 1px; margin-bottom: 8px; }
+.simple-explanation p { margin: 0; font-size: 16px; line-height: 1.85; color: #304a37; }
+.knowledge-section { margin: 26px 0; }
+.detail-copy .knowledge-section h3 { display: flex; align-items: baseline; gap: 10px; font-size: 18px; line-height: 1.5; margin: 0 0 12px; }
+.knowledge-section h3 span { flex-shrink: 0; font-size: 12px; font-weight: 500; color: #71876b; font-variant-numeric: tabular-nums; }
+.knowledge-section p { font-size: 16px; line-height: 1.85; color: #4c5e50; margin: 0; }
+.extraction-steps { list-style: none; padding: 0; margin: 12px 0; counter-reset: process; }
+.extraction-steps li { counter-increment: process; display: grid; grid-template-columns: 26px 1fr; gap: 12px; font-size: 15px; line-height: 1.8; padding: 8px 0; color: #4c5e50; }
+.extraction-steps li::before { content: counter(process); background: #e8eee7; color: var(--green); border-radius: 50%; width: 26px; height: 26px; display: grid; place-items: center; font-size: 12px; margin-top: 2px; }
+.knowledge-section .process-note, .process-note { font-size: 12px; line-height: 1.8; color: #657466; margin-top: 12px; }
+.lecture-notes { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px 0; margin-top: 30px; }
+.lecture-notes .detail-text { padding-top: 18px; }
+.reference-links { display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.7; margin: 22px 0 12px; }
+.reference-links strong { color: #59685e; font-size: 12px; font-weight: 500; }
+.reference-links a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.detail-copy, .detail-visual { min-width: 0; }
+.copy-status { display: block; }
+@media (max-width: 1100px) {
+  .learning-intro { grid-template-columns: 1fr; gap: 16px; }
+  .beginner-guide { border-left: 0; border-top: 1px solid var(--line); padding: 12px 0 0; }
+}
+@media (max-width: 650px) {
+  .learning-intro { padding: 20px; margin: 20px 0 28px; border-radius: 14px; gap: 12px; }
+  .learning-intro h2 { font-size: 17px; }
+  .detail-visual { padding-top: 52px; }
+  .detail-visual .detail-properties { gap: 12px; }
+  .detail-properties dd { font-size: 13px; }
+  .detail-copy .knowledge-section h3 { font-size: 17px; }
+  .simple-explanation { padding: 16px; }
+  .simple-explanation p, .knowledge-section p { font-size: 15px; }
+  .extraction-steps li { font-size: 15px; }
+  .knowledge-section .process-note { font-size: 12px; }
+  .detail-copy { padding: 24px 20px; }
+  .specimen-figure figcaption { font-size: 13px; }
+}

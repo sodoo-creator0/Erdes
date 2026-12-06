@@ -5,6 +5,8 @@ const allowed = new Set([
   "index.html",
   "app.css",
   "app.js",
+  "mineral-guide.js",
+  "mineral-photos.js",
   "manifest.webmanifest",
   "sw.js",
   "icon-192.png",
@@ -15,12 +17,13 @@ const mime = {
   css: "text/css; charset=utf-8",
   js: "text/javascript; charset=utf-8",
   png: "image/png",
+  jpg: "image/jpeg",
   webmanifest: "application/manifest+json",
 };
 const server = http.createServer(async (req, res) => {
   const pathname = new URL(req.url, "http://erdes.example").pathname;
   const file = pathname === "/" ? "index.html" : pathname.slice(1);
-  if (!allowed.has(file)) {
+  if (!allowed.has(file) && !/^assets\/minerals\/\d{3}-[12]\.(?:jpg|png)$/.test(file)) {
     res.writeHead(404);
     res.end("Олдсонгүй");
     return;

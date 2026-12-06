@@ -1,5 +1,5 @@
-const CACHE = 'erdes-v2';
-const ASSETS = ['./', './index.html', './app.css', './app.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = 'erdes-v3';
+const ASSETS = ['./', './index.html', './app.css', './app.js', './mineral-guide.js', './mineral-photos.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
