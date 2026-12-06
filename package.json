@@ -1,0 +1,12 @@
+{
+  "name": "erdes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Эрдсийн лавлах толь бичиг",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node build.mjs"
+  }
+}
